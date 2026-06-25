@@ -1,0 +1,9 @@
+body{background-color: gold;
+font-family: 'Times New Roman', Times, serif;}
+
+h1{font-size: 52px;
+    color:red ;}
+#hola{text-align: center;}
+#pa{text-align: left;}
+
+p{text-align: justify;}

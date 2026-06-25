@@ -1,0 +1,60 @@
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* 1. La tarjeta debe ser relativa para contener el enlace estirado */
+.tarjeta-clickable {
+  position: relative; 
+  margin: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto visual para que el usuario sepa que toda la tarjeta es clickable */
+.tarjeta-clickable:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta-clickable img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.tarjeta-clickable figcaption {
+  padding: 20px;
+}
+
+/* 2. Estilos del enlace del título */
+.enlace-principal {
+  color: #333;
+  text-decoration: none;
+}
+
+.enlace-principal:focus {
+  outline: none; /* Quitamos el outline por defecto para poner uno mejor a la tarjeta */
+}
+
+/* 3. EL TRUCO DE ACCESIBILIDAD: El pseudo-elemento que expande el clic */
+.enlace-principal::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1; /* Cubre toda la tarjeta */
+}
+
+/* 4. ACCESIBILIDAD DE TECLADO: Si el usuario usa la tecla TAB, 
+   se iluminará TODA la tarjeta, no solo el texto */
+.tarjeta-clickable:focus-within {
+  outline: 3px solid #0066cc;
+  outline-offset: 2px;
+}
